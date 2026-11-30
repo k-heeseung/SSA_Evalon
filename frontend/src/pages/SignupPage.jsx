@@ -314,9 +314,15 @@ export default function SignupPage() {
             </button>
           </p>
 
-          <footer className="mt-5 border-t border-gray-100 pt-4 text-xs text-gray-500 sm:flex sm:items-start sm:justify-between sm:gap-4">
-            <a href="https://www.skku.edu/skku/etc/private.do" target="_blank" rel="noreferrer" className="text-blue-600 underline underline-offset-2 hover:text-blue-800">
+          <footer className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-gray-100 pt-4 text-xs text-gray-500">
+            <a href="https://www.skku.edu/skku/etc/private.do" target="_blank" rel="noreferrer" className="font-semibold text-blue-600 underline underline-offset-2 hover:text-blue-800">
               개인정보처리방침
+            </a>
+            <a href="https://www.skku.edu/skku/etc/netizen.do" target="_blank" rel="noreferrer" className="text-gray-500 hover:text-gray-700">
+              네티즌윤리규약
+            </a>
+            <a href="https://www.skku.edu/skku/etc/pop_email.do" target="_blank" rel="noreferrer" className="text-gray-500 hover:text-gray-700">
+              이메일무단수집거부
             </a>
           </footer>
         </div>
