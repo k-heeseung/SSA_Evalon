@@ -106,7 +106,8 @@ export default function ProgramResultsPanel({ programId, program, source = null,
       if (format === 'pdf') {
         const response = source ? await source.downloadPdf(passedOnly, method) : await getEvaluationResultsPdf(programId, passedOnly, method);
         await downloadPdfResponse(response, `${title}_${RESULT_METHODS[method]}_${passedOnly ? '최종합격' : '상세평가'}.pdf`);
-      } else await (passedOnly ? exportFinalExcel : exportAllTeamsExcel)(title, results, method);
+      } else if (passedOnly) await exportFinalExcel(title, results, method);
+      else await exportAllTeamsExcel(title, results, method, criteriaQuery.data ?? []);
     } catch { setExportError('파일을 내보내지 못했습니다. 잠시 후 다시 시도해주세요.'); }
     finally { setExportPending(false); }
   };
