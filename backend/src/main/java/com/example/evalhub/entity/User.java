@@ -41,6 +41,29 @@ public class User {
     @Column(columnDefinition = "timestamp with time zone")
     private java.time.Instant deletedAt;
 
+    // 비밀번호를 마지막으로 정한 시각. 6개월이 지나면 변경 안내를 띄운다. (V29)
+    @Column(nullable = false, columnDefinition = "timestamp with time zone")
+    private java.time.Instant passwordChangedAt = java.time.Instant.now();
+
+    // '다음에 변경하기'를 누른 뒤 안내를 다시 띄우지 않을 기한.
+    @Column(columnDefinition = "timestamp with time zone")
+    private java.time.Instant passwordReminderDeferredUntil;
+
+    public static final java.time.Period PASSWORD_CHANGE_INTERVAL = java.time.Period.ofMonths(6);
+    public static final java.time.Duration PASSWORD_REMINDER_DEFER = java.time.Duration.ofDays(30);
+
+    // 마지막 변경 후 6개월이 지났고, 미뤄 둔 기한도 지났으면 안내 대상이다.
+    public boolean isPasswordChangeDue(java.time.Instant now) {
+        java.time.Instant dueAt = passwordChangedAt.atZone(java.time.ZoneId.of("Asia/Seoul"))
+                .plus(PASSWORD_CHANGE_INTERVAL).toInstant();
+        if (now.isBefore(dueAt)) return false;
+        return passwordReminderDeferredUntil == null || !now.isBefore(passwordReminderDeferredUntil);
+    }
+
+    public void deferPasswordReminder(java.time.Instant now) {
+        passwordReminderDeferredUntil = now.plus(PASSWORD_REMINDER_DEFER);
+    }
+
     public boolean isDeleted() { return deletedAt != null; }
 
     public String getDisplayName() { return isDeleted() ? "삭제된 심사위원" : name; }
@@ -83,5 +106,7 @@ public class User {
 
     public void changePassword(String encodedPassword) {
         this.password = encodedPassword;
+        this.passwordChangedAt = java.time.Instant.now();
+        this.passwordReminderDeferredUntil = null;
     }
 }

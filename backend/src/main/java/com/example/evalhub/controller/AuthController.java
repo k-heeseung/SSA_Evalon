@@ -149,6 +149,18 @@ public class AuthController {
         invitations.passwordChanged(user.getId());
     }
 
+    // 6개월 비밀번호 변경 안내에서 '다음에 변경하기'를 누르면 30일 동안 안내를 띄우지 않는다.
+    @PostMapping("/password/defer")
+    @org.springframework.transaction.annotation.Transactional
+    public UserResponse deferPasswordReminder(Authentication authentication) {
+        if (authentication == null || !(authentication.getPrincipal() instanceof AuthenticatedUser principal)) {
+            throw unauthorized();
+        }
+        User user = userRepository.findLockedById(principal.id()).orElseThrow(this::unauthorized);
+        user.deferPasswordReminder(java.time.Instant.now());
+        return UserResponse.from(userRepository.save(user));
+    }
+
     private boolean isRoleCompatible(Role requestedRole, Role actualRole) {
         return requestedRole == actualRole
                 || (requestedRole == Role.MANAGER && actualRole == Role.SUPER_ADMIN);

@@ -1,6 +1,7 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import useRealtimeSync from '../query/useRealtimeSync';
 import useCurrentUser from '../query/useCurrentUser';
+import PasswordChangeReminder from './PasswordChangeReminder';
 
 const HOME_BY_ROLE = {
   SUPER_ADMIN: '/operations/programs',
@@ -23,5 +24,10 @@ export default function RequireAuth({ roles, children }) {
   if (!roles.includes(user.role)) {
     return <Navigate to={HOME_BY_ROLE[user.role] || '/login'} replace />;
   }
-  return children;
+  return (
+    <>
+      {children}
+      <PasswordChangeReminder user={user} />
+    </>
+  );
 }
