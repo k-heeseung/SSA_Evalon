@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { signup } from '../api/applications';
 import { formatPhoneInput, isValidPhone, toDigits } from '../utils/phone';
+import TermsOfServiceModal from '../components/TermsOfServiceModal';
 
 function getPasswordStrength(pw) {
   if (!pw) return { score: 0, label: '', color: '' };
@@ -24,6 +25,7 @@ export default function SignupPage() {
   });
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [agreeMarketing, setAgreeMarketing] = useState(false);
+  const [showTerms, setShowTerms] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -273,7 +275,15 @@ export default function SignupPage() {
                   className="w-4 h-4 accent-blue-600 rounded cursor-pointer mt-0.5 flex-shrink-0"
                 />
                 <span className="text-sm text-gray-700">
-                  <span className="text-blue-600 font-medium">[필수]</span> 서비스 이용약관 및{' '}
+                  <span className="text-blue-600 font-medium">[필수]</span>{' '}
+                  {/* 라벨 안이라 그냥 누르면 체크박스가 같이 바뀌므로 기본 동작을 막고 모달만 연다. */}
+                  <button
+                    type="button"
+                    onClick={(event) => { event.preventDefault(); event.stopPropagation(); setShowTerms(true); }}
+                    className="text-blue-600 underline underline-offset-2 hover:text-blue-800 cursor-pointer"
+                  >
+                    서비스 이용약관
+                  </button>{' '}및{' '}
                   <a href="https://www.skku.edu/skku/etc/private.do" target="_blank" rel="noreferrer" className="text-blue-600 underline underline-offset-2 hover:text-blue-800" onClick={(event) => event.stopPropagation()}>
                     개인정보처리방침
                   </a>{' '}동의
@@ -327,6 +337,7 @@ export default function SignupPage() {
           </footer>
         </div>
       </div>
+      <TermsOfServiceModal open={showTerms} onClose={() => setShowTerms(false)} />
     </div>
   );
 }
