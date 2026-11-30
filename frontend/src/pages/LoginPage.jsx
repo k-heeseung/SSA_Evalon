@@ -255,10 +255,6 @@ export default function LoginPage() {
             <a href="https://www.skku.edu/skku/etc/private.do" target="_blank" rel="noreferrer" className="text-blue-600 underline underline-offset-2 hover:text-blue-800">
               개인정보처리방침
             </a>
-            <div className="mt-3 text-left leading-relaxed sm:mt-0 sm:text-right">
-              <p className="font-medium text-gray-700">개인정보 보호책임자 및 담당자</p>
-              <p>최규성 · AI중심대학사업단 · 031-290-7156</p>
-            </div>
           </footer>
         </div>
       </div>
