@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { signup } from '../api/applications';
 import { formatPhoneInput, isValidPhone, toDigits } from '../utils/phone';
 import TermsOfServiceModal from '../components/TermsOfServiceModal';
+import PrivacyConsentModal from '../components/PrivacyConsentModal';
 
 function getPasswordStrength(pw) {
   if (!pw) return { score: 0, label: '', color: '' };
@@ -26,6 +27,7 @@ export default function SignupPage() {
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [agreeMarketing, setAgreeMarketing] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
+  const [showPrivacy, setShowPrivacy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -50,7 +52,7 @@ export default function SignupPage() {
     if (form.phone && !isValidPhone(form.phone)) { setError('올바른 휴대폰 번호를 입력해주세요.'); return; }
     if (form.password !== form.passwordConfirm) { setError('비밀번호가 일치하지 않습니다.'); return; }
     if (strength.score < 2) { setError('비밀번호가 너무 약합니다.'); return; }
-    if (!agreeTerms) { setError('서비스 이용약관에 동의해주세요.'); return; }
+    if (!agreeTerms) { setError('서비스 이용약관 및 개인정보 수집·이용에 동의해주세요.'); return; }
 
     setSubmitting(true);
     try {
@@ -284,9 +286,13 @@ export default function SignupPage() {
                   >
                     서비스 이용약관
                   </button>{' '}및{' '}
-                  <a href="https://www.skku.edu/skku/etc/private.do" target="_blank" rel="noreferrer" className="text-blue-600 underline underline-offset-2 hover:text-blue-800" onClick={(event) => event.stopPropagation()}>
-                    개인정보처리방침
-                  </a>{' '}동의
+                  <button
+                    type="button"
+                    onClick={(event) => { event.preventDefault(); event.stopPropagation(); setShowPrivacy(true); }}
+                    className="text-blue-600 underline underline-offset-2 hover:text-blue-800 cursor-pointer"
+                  >
+                    개인정보 수집·이용
+                  </button>{' '}동의
                 </span>
               </label>
               <label className="flex items-start gap-2.5 cursor-pointer select-none">
@@ -338,6 +344,7 @@ export default function SignupPage() {
         </div>
       </div>
       <TermsOfServiceModal open={showTerms} onClose={() => setShowTerms(false)} />
+      <PrivacyConsentModal open={showPrivacy} onClose={() => setShowPrivacy(false)} />
     </div>
   );
 }
